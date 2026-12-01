@@ -2,7 +2,7 @@ import { app, BrowserWindow, protocol } from "electron";
 import logger from "electron-log";
 
 import { createMainWindow } from "./app-windows/main-window.ts";
-import { initPubSub, registerIpcHandlers } from "./ipc.ts";
+import { initPubSub, registerIpcHandlers, supportedIpc } from "./ipc.ts";
 import { appProtocolHandler, appProtocol } from "./lib/app-protocol.ts";
 import { initLogging } from "./lib/init-logging.ts";
 import { restrictNavigation } from "./lib/restrict-navigation.ts";
@@ -22,7 +22,7 @@ let cleanupPubSub: ReturnType<typeof initPubSub> | undefined = undefined;
 function showMainWindow() {
 	logger.info("Showing main window", import.meta.env);
 
-	const mainWindow = createMainWindow({ isE2E });
+	const mainWindow = createMainWindow({ isE2E, supportedIpc });
 
 	mainWindow.on("ready-to-show", () => {
 		cleanupPubSub = initPubSub(mainWindow, { systemStatsStore });

@@ -2,30 +2,52 @@ import { ResultAsync } from "neverthrow";
 
 import { BRIDGE_NAMESPACE } from "./lib.ts";
 
-import type { BridgeApi } from "./lib.ts";
-import type { InvokeArgs, InvokeChannel } from "./schema.ts";
+import type { BridgeApi, EventSubscriptionMap } from "./lib.ts";
+import type {
+	InvokeArgs,
+	InvokeChannel,
+	InvokeMap,
+	EventChannel,
+} from "./schema.ts";
 
-type BridgeApiWithNeverthrow = Omit<BridgeApi, "ipc"> & {
+type InvokeWithNeverthrow<TChannel extends InvokeChannel> = (
+	...args: InvokeArgs<TChannel>
+) => ResultAsync<Awaited<ReturnType<InvokeMap[TChannel]>>, Error>;
+
+type ClientBridgeApi = Omit<BridgeApi, "ipc"> & {
 	ipc: {
-		events: BridgeApi["ipc"]["events"];
+		supportsInvoke: (channel: InvokeChannel) => boolean;
+		supportsEvent: (channel: EventChannel) => boolean;
 		invoke: {
-			[TKey in keyof BridgeApi["ipc"]["invoke"]]: (
-				...args: Parameters<BridgeApi["ipc"]["invoke"][TKey]>
-			) => ResultAsync<
-				Awaited<ReturnType<BridgeApi["ipc"]["invoke"][TKey]>>,
-				Error
-			>;
+			[TKey in InvokeChannel]?: InvokeWithNeverthrow<TKey> | undefined;
+		};
+		events: {
+			[TKey in EventChannel]?: EventSubscriptionMap[TKey] | undefined;
 		};
 	};
 };
 
-function withNeverthrow(api: BridgeApi): BridgeApiWithNeverthrow {
-	// oxlint-disable-next-line typescript/no-unsafe-type-assertion
-	const wrappedInvoke = {} as BridgeApiWithNeverthrow["ipc"]["invoke"];
+function prepareIpc(api: BridgeApi): ClientBridgeApi {
+	const supported = api.appInfo.supportedIpc;
+	const wrappedInvoke: ClientBridgeApi["ipc"]["invoke"] = {};
+	const wrappedEvents: ClientBridgeApi["ipc"]["events"] = {};
+
+	function supportsInvoke(channel: InvokeChannel) {
+		return supported.invoke.includes(channel);
+	}
+
+	function supportsEvent(channel: EventChannel) {
+		return supported.events.includes(channel);
+	}
 
 	for (const [key, fn] of Object.entries(api.ipc.invoke)) {
+		// oxlint-disable-next-line typescript/no-unsafe-type-assertion
+		const channel = key as InvokeChannel;
+
+		if (!supportsInvoke(channel)) continue;
+
 		// @ts-expect-error - we know that the keys and types match up
-		wrappedInvoke[key] = (...args: unknown[]) => {
+		wrappedInvoke[channel] = (...args: unknown[]) => {
 			// @ts-expect-error - we know that the keys and types match up
 			return ResultAsync.fromPromise(fn(...args), (err) => {
 				if (err instanceof Error) return err;
@@ -34,13 +56,23 @@ function withNeverthrow(api: BridgeApi): BridgeApiWithNeverthrow {
 		};
 	}
 
+	for (const [channel, fn] of Object.entries(api.ipc.events)) {
+		// @ts-expect-error - we know that the keys and types match up
+		if (supportsEvent(channel)) wrappedEvents[channel] = fn;
+	}
+
 	return {
 		...api,
-		ipc: { ...api.ipc, invoke: wrappedInvoke },
+		ipc: {
+			supportsInvoke,
+			supportsEvent,
+			invoke: wrappedInvoke,
+			events: wrappedEvents,
+		},
 	};
 }
 
-function getBridge(): BridgeApiWithNeverthrow {
+function getBridge(): ClientBridgeApi {
 	// @ts-expect-error - avoid polluting the global namespace with the Bridge API
 	// oxlint-disable-next-line typescript/no-unsafe-type-assertion
 	const bridgeApi = globalThis[BRIDGE_NAMESPACE] as BridgeApi | undefined;
@@ -50,17 +82,17 @@ function getBridge(): BridgeApiWithNeverthrow {
 	// oxlint-disable-next-line eslint-js/no-restricted-syntax
 	if (!bridgeApi) throw new Error("Bridge API is not available");
 
-	return withNeverthrow(bridgeApi);
+	return prepareIpc(bridgeApi);
 }
 
-type Invoke = BridgeApiWithNeverthrow["ipc"]["invoke"];
+type Invoke = ClientBridgeApi["ipc"]["invoke"];
 type InvokeReturn<TChannel extends InvokeChannel> = Awaited<
-	ReturnType<Invoke[TChannel]>
+	ReturnType<NonNullable<Invoke[TChannel]>>
 >;
 
 export { getBridge };
 export type {
-	BridgeApiWithNeverthrow,
+	ClientBridgeApi,
 	Invoke,
 	InvokeArgs,
 	InvokeChannel,

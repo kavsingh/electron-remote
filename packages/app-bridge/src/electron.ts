@@ -1,4 +1,5 @@
 import { prefixChannel } from "./lib.ts";
+import { invokeMap, eventMap } from "./schema.ts";
 
 import type {
 	InvokeMap,
@@ -6,6 +7,7 @@ import type {
 	InvokeArgs,
 	EventChannel,
 	EventPayload,
+	SupportedIpc,
 } from "./schema.ts";
 import type { BrowserWindow, IpcMain } from "electron";
 
@@ -20,8 +22,15 @@ type MainHandlers = {
 	) => InvokeReturn<TChannel> | Promise<InvokeReturn<TChannel>>;
 };
 
+type UnregisterHandlers = () => void;
+
+interface RegisterHandlersResult {
+	unregister: UnregisterHandlers;
+}
+
 interface TypedIpcMain {
-	registerHandlers: (handlers: MainHandlers) => () => void;
+	supportedIpc: SupportedIpc;
+	registerHandlers: (handlers: MainHandlers) => RegisterHandlersResult;
 	send: <TChannel extends EventChannel>(
 		win: BrowserWindow,
 		channel: TChannel,
@@ -31,15 +40,21 @@ interface TypedIpcMain {
 
 function typeIpcMain(ipcMain: IpcMain): TypedIpcMain {
 	return {
+		supportedIpc: {
+			invoke: Object.keys(invokeMap),
+			events: Object.keys(eventMap),
+		},
 		registerHandlers: (handlers) => {
 			for (const [channel, handler] of Object.entries(handlers)) {
 				ipcMain.handle(prefixChannel(channel), handler);
 			}
 
-			return function cleanup() {
-				for (const channel of Object.keys(handlers)) {
-					ipcMain.removeHandler(prefixChannel(channel));
-				}
+			return {
+				unregister: () => {
+					for (const channel of Object.keys(handlers)) {
+						ipcMain.removeHandler(prefixChannel(channel));
+					}
+				},
 			};
 		},
 
@@ -52,5 +67,11 @@ function typeIpcMain(ipcMain: IpcMain): TypedIpcMain {
 }
 
 export { typeIpcMain };
-export type { AppInfo } from "./schema.ts";
-export type { MainHandlers, TypedIpcMain };
+export type { AppInfo, InvokeChannel } from "./schema.ts";
+export type {
+	MainHandlers,
+	SupportedIpc,
+	TypedIpcMain,
+	RegisterHandlersResult,
+	UnregisterHandlers,
+};

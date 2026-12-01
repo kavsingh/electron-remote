@@ -126,6 +126,7 @@ describe("app-protocol", () => {
 				// oxlint-disable-next-line typescript/no-extraneous-class
 				class MockUrl {
 					constructor(input: string) {
+						// oxlint-disable-next-line typescript/no-unsafe-class-instance-assignment
 						return {
 							host: APP_RENDERER_HOST,
 							pathname: input.replace(APP_RENDERER_URL, ""),
@@ -138,6 +139,7 @@ describe("app-protocol", () => {
 					// @ts-expect-error sparse mock
 					.mockReturnValue(MockUrl);
 
+				// oxlint-disable-next-line typescript/no-unsafe-class-instance-assignment
 				const request = {
 					url: `${APP_RENDERER_URL}../../../etc/passwd`,
 				} as Request;

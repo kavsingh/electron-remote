@@ -29,8 +29,7 @@ function obfuscator(
 	mode: ConfigEnv["mode"],
 	protectedStrings?: string[],
 ): PluginOption[] {
-	// @ts-expect-error: types are wrong, but the plugin works
-	const base: Plugin = bundleObfuscator({
+	const base = bundleObfuscator({
 		enable: mode === "production",
 		apply: "build",
 		excludes: [/node_modules/],

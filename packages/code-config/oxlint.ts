@@ -18,6 +18,7 @@ const baseConfig: OxlintConfig = defineConfig({
 		"eslint/eqeqeq": "error",
 		"eslint/no-plusplus": ["error", { allowForLoopAfterthoughts: true }],
 		"eslint/no-shadow": ["error", { ignoreTypeValueShadow: false }],
+		"no-underscore-dangle": "off",
 		"eslint/no-unreachable": "error",
 		"eslint/no-unused-vars": [
 			"error",

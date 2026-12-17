@@ -12,7 +12,7 @@ packages:
 savePrefix: ''
 
 catalog:
-  '@playwright/test': 1.65.2
+  '@playwright/test': 1.66.0
   '@reduxjs/toolkit': 2.16.0
   '@tailwindcss/vite': 4.3.5
   '@tanstack/devtools-vite': 0.8.7
@@ -25,26 +25,26 @@ catalog:
   '@testing-library/dom': 10.4.2
   '@testing-library/jest-dom': 8.0.0
   '@testing-library/react': 16.3.3
-  '@testing-library/user-event': 14.6.14
+  '@testing-library/user-event': 14.6.15
   '@types/babel__core': 7.20.5
   '@types/react': 19.3.3
   '@types/react-dom': 19.3.0
   '@vitejs/plugin-react': 6.3.1
   '@vitest/coverage-v8': 5.1.2
   citty: 0.2.2
-  electron: 45.6.2
+  electron: 45.7.0
   electron-log: 5.4.4
   eslint-plugin-better-tailwindcss: 4.12.0
-  eslint-plugin-jest-dom: 5.12.0
+  eslint-plugin-jest-dom: 5.12.1
   eslint-plugin-playwright: 2.12.2
   eslint-plugin-testing-library: 7.16.3
-  jsdom: 31.0.1
+  jsdom: 31.3.0
   memfs: 4.80.1
   mutative: 2.0.2
   neverthrow: 8.2.0
-  oxc-transform-react: 0.158.0
-  oxfmt: 0.82.0
-  oxlint: 1.97.0
+  oxc-transform-react: 0.163.0
+  oxfmt: 0.83.0
+  oxlint: 1.98.0
   oxlint-tsgolint: 7.0.2009
   react: 19.3.1
   react-dom: 19.3.1
@@ -53,8 +53,8 @@ catalog:
   tailwind-variants: 4.1.0
   tailwindcss: 4.3.5
   terser: 5.51.4
-  tsdown: 0.23.9
-  vite: 8.4.2
+  tsdown: 0.23.10
+  vite: 8.4.3
   vite-plugin-bundle-obfuscator: 1.14.0
   vitest: 5.1.2
   wait-on: 9.5.1

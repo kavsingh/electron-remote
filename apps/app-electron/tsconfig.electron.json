@@ -1,6 +1,6 @@
 {
 	"$schema": "https://json.schemastore.org/tsconfig",
-	"include": ["src"],
+	"include": ["src/main", "src/vitest.node.setup.ts"],
 	"extends": "code-config/tsconfig.node.json",
 	"compilerOptions": {
 		"composite": true,

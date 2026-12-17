@@ -3,6 +3,7 @@
 	"include": [],
 	"references": [
 		{ "path": "./tsconfig.node.json" },
+		{ "path": "./tsconfig.preload.json" },
 		{ "path": "./tsconfig.electron.json" }
 	]
 }

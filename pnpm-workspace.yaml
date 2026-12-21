@@ -12,12 +12,12 @@ packages:
 savePrefix: ''
 
 catalog:
-  '@playwright/test': 1.66.0
+  '@playwright/test': 1.66.1
   '@reduxjs/toolkit': 2.16.0
   '@tailwindcss/vite': 4.3.5
-  '@tanstack/devtools-vite': 0.8.7
+  '@tanstack/devtools-vite': 0.8.8
   '@tanstack/eslint-plugin-router': 1.163.0
-  '@tanstack/react-devtools': 0.10.15
+  '@tanstack/react-devtools': 0.10.17
   '@tanstack/react-router': 1.171.0
   '@tanstack/react-router-devtools': 1.167.5
   '@tanstack/router-cli': 1.168.2
@@ -27,15 +27,15 @@ catalog:
   '@testing-library/react': 16.3.3
   '@testing-library/user-event': 14.6.15
   '@types/babel__core': 7.20.5
-  '@types/react': 19.3.3
+  '@types/react': 19.3.4
   '@types/react-dom': 19.3.0
   '@vitejs/plugin-react': 6.3.1
   '@vitest/coverage-v8': 5.1.2
   citty: 0.2.2
-  electron: 45.7.0
+  electron: 45.8.1
   electron-log: 5.4.4
-  eslint-plugin-jest-dom: 5.12.1
-  eslint-plugin-playwright: 2.12.2
+  eslint-plugin-jest-dom: 5.12.3
+  eslint-plugin-playwright: 2.12.3
   eslint-plugin-testing-library: 7.16.3
   jsdom: 31.3.0
   memfs: 4.80.1
@@ -45,7 +45,7 @@ catalog:
   oxfmt: 0.83.0
   oxlint: 1.98.0
   oxlint-tailwindcss: 1.17.4
-  oxlint-tsgolint: 7.0.2009
+  oxlint-tsgolint: 7.1.2000
   react: 19.3.1
   react-dom: 19.3.1
   react-redux: 9.3.1
@@ -54,17 +54,12 @@ catalog:
   tailwindcss: 4.3.5
   terser: 5.51.4
   tsdown: 0.23.10
-  vite: 8.4.3
+  vite: 8.4.4
   vite-plugin-bundle-obfuscator: 1.14.0
   vitest: 5.1.2
   wait-on: 9.5.1
   zod: 4.6.7
   zx: 8.8.5
-
-allowBuilds:
-  electron-winstaller: true
-  esbuild: true
-  lefthook: true
 
 permissions:
   '@reduxjs/toolkit':
@@ -85,11 +80,9 @@ permissions:
     skills: true
   '@tanstack/router-plugin':
     skills: true
+  electron-winstaller:
+    build: true
+  lefthook:
+    build: true
   tsdown:
     skills: true
-
-skills:
-  dirs:
-    - .agents/skills
-    - .claude/skills
-    - .github/skills

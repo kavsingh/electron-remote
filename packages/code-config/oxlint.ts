@@ -1,5 +1,7 @@
-import tailwindcss from "eslint-plugin-better-tailwindcss";
+import path from "node:path";
+
 import { defineConfig } from "oxlint";
+import { tailwindcss } from "oxlint-tailwindcss/config";
 
 import type { OxlintConfig } from "oxlint";
 
@@ -151,6 +153,8 @@ function reactConfig({ files }: { files: string[] }): OxlintConfig {
 	});
 }
 
+const tailwindRecommended = tailwindcss({ recommended: true });
+
 function tailwindcssConfig({
 	cwd,
 	entryPoint,
@@ -161,16 +165,16 @@ function tailwindcssConfig({
 	files: string[];
 }): OxlintConfig {
 	return defineConfig({
-		settings: { "better-tailwindcss": { cwd, entryPoint } },
+		settings: { tailwindcss: { entryPoint: path.resolve(cwd, entryPoint) } },
 		overrides: [
 			{
 				files,
-				jsPlugins: ["eslint-plugin-better-tailwindcss"],
+				jsPlugins: [...tailwindRecommended.jsPlugins],
 				rules: {
-					...tailwindcss.configs["recommended-error"].rules,
-					"better-tailwindcss/enforce-consistent-line-wrapping": "off",
-					"better-tailwindcss/enforce-consistent-variant-order": "error",
-					"better-tailwindcss/enforce-logical-properties": "error",
+					...tailwindRecommended.rules,
+					"tailwindcss/enforce-logical": "error",
+					"tailwindcss/prefer-scale-token": "error",
+					"tailwindcss/prefer-theme-tokens": "error",
 				},
 			},
 		],

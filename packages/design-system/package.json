@@ -32,7 +32,7 @@
 		"@types/react-dom": "catalog:"
 	},
 	"peerDependencies": {
-		"eslint-plugin-better-tailwindcss": "catalog:",
+		"oxlint-tailwindcss": "catalog:",
 		"react": "catalog:",
 		"react-dom": "catalog:",
 		"tailwindcss": "catalog:"

@@ -16,8 +16,8 @@
 		"vite-plugin-bundle-obfuscator": "catalog:"
 	},
 	"peerDependencies": {
-		"eslint-plugin-better-tailwindcss": "catalog:",
 		"oxlint": "catalog:",
+		"oxlint-tailwindcss": "catalog:",
 		"vite": "catalog:"
 	},
 	"peerDependenciesMeta": {

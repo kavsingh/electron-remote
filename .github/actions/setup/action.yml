@@ -18,7 +18,7 @@ runs:
     - uses: actions/cache@v6
       with:
         path: ${{ steps.get-pnpm-store.outputs.STORE }}
-        key: ${{ steps.runner-key.outputs.KEY }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+        key: ${{ runner.os }}-${{ runner.arch }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
         restore-keys: ${{ steps.runner-key.outputs.KEY }}-pnpm-
 
     - shell: bash

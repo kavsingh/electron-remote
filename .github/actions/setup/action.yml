@@ -9,8 +9,13 @@ inputs:
 runs:
   using: composite
   steps:
+    - id: node-version
+      shell: bash
+      run: node -p '"version=" + require("./package.json").engines.node' >> "$GITHUB_OUTPUT"
+
     - uses: pnpm/setup@v3
       with:
+        runtime: "node@${{ steps.node-version.outputs.version }}"
         require-lockfile: true
         cache: true
         install: false

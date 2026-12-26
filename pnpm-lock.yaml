@@ -318,9 +318,6 @@ catalogs:
     zod:
       specifier: 4.6.7
       version: 4.6.7
-    zx:
-      specifier: 8.8.5
-      version: 8.8.5
 
 importers:
 
@@ -386,9 +383,6 @@ importers:
       '@playwright/test':
         specifier: 'catalog:'
         version: 1.66.1
-      zx:
-        specifier: 'catalog:'
-        version: 8.8.5
     devDependencies:
       electron:
         specifier: 'catalog:'
@@ -4816,11 +4810,6 @@ packages:
   zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
-  zx@8.8.5:
-    resolution: {integrity: sha512-SNgDF5L0gfN7FwVOdEFguY3orU5AkfFZm9B5YSHog/UDHv+lvmd82ZAsOenOkQixigwH2+yyH198AwNdKhj+RA==}
-    engines: {node: '>= 12.17.0'}
-    hasBin: true
-
 snapshots:
 
   '@adobe/css-tools@4.5.0': {}
@@ -8738,5 +8727,3 @@ snapshots:
       '@yuku-toolchain/win32-x64': 0.30.2
 
   zod@4.6.7: {}
-
-  zx@8.8.5: {}

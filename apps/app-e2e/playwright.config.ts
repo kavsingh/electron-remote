@@ -1,9 +1,14 @@
-import { fileURLToPath } from "node:url";
-
 import { defineConfig } from "@playwright/test";
+import { config } from "repo/config";
 
 export default defineConfig({
-	globalSetup: fileURLToPath(import.meta.resolve("./global-setup.ts")),
+	webServer: {
+		command: "pnpm exec vite preview --strictPort",
+		cwd: config.frontendRoot,
+		url: `http://127.0.0.1:${config.frontendPreviewServerOptions.port}`,
+		timeout: 60_000,
+		stdout: "pipe",
+	},
 	projects: [{ name: "tests", testDir: "tests", testMatch: "**/*.test.ts" }],
 	outputDir: "reports/results",
 	reporter: process.env["CI"]

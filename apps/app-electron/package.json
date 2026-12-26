@@ -24,7 +24,7 @@
 	"dependencies": {
 		"electron-log": "catalog:",
 		"superjson": "catalog:",
-		"systeminformation": "6.0.2",
+		"systeminformation": "6.2.1",
 		"zod": "catalog:"
 	},
 	"devDependencies": {

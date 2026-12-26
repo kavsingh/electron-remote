@@ -38,7 +38,7 @@
 		"oxlint": "catalog:",
 		"oxlint-tsgolint": "catalog:",
 		"repo": "workspace:*",
-		"rimraf": "6.1.5",
+		"rimraf": "6.1.6",
 		"turbo": "2.11.17",
 		"typescript": "7.1.2",
 		"wait-on": "catalog:"

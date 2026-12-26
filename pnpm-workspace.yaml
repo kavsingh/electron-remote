@@ -13,7 +13,7 @@ savePrefix: ''
 
 catalog:
   '@playwright/test': 1.66.1
-  '@reduxjs/toolkit': 2.16.0
+  '@reduxjs/toolkit': 2.17.0
   '@tailwindcss/vite': 4.3.5
   '@tanstack/devtools-vite': 0.8.8
   '@tanstack/eslint-plugin-router': 1.163.0
@@ -29,32 +29,31 @@ catalog:
   '@types/babel__core': 7.20.5
   '@types/react': 19.3.4
   '@types/react-dom': 19.3.0
-  '@vitejs/plugin-react': 6.3.1
+  '@vitejs/plugin-react': 6.4.0
   '@vitest/coverage-v8': 5.1.2
-  citty: 0.2.2
-  electron: 45.8.1
+  electron: 45.8.2
   electron-log: 5.4.4
-  eslint-plugin-jest-dom: 5.12.3
+  eslint-plugin-jest-dom: 5.12.4
   eslint-plugin-playwright: 2.12.3
   eslint-plugin-testing-library: 7.16.3
   jsdom: 31.3.0
   memfs: 4.80.1
   mutative: 2.0.2
   neverthrow: 8.2.0
-  oxc-transform-react: 0.163.0
-  oxfmt: 0.83.0
-  oxlint: 1.98.0
+  oxc-transform-react: 0.164.0
+  oxfmt: 0.84.0
+  oxlint: 1.99.0
   oxlint-tailwindcss: 1.17.4
   oxlint-tsgolint: 7.1.2000
   react: 19.3.1
   react-dom: 19.3.1
-  react-redux: 9.3.1
+  react-redux: 9.3.2
   superjson: 2.2.7
   tailwind-variants: 4.1.0
   tailwindcss: 4.3.5
   terser: 5.51.4
-  tsdown: 0.23.10
-  vite: 8.4.4
+  tsdown: 0.23.11
+  vite: 8.4.5
   vite-plugin-bundle-obfuscator: 1.14.0
   vitest: 5.1.2
   wait-on: 9.5.1

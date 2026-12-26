@@ -12,7 +12,7 @@
 		"lint": "oxlint && oxfmt --check"
 	},
 	"dependencies": {
-		"oxlint-plugin-eslint": "1.98.0",
+		"oxlint-plugin-eslint": "1.99.0",
 		"vite-plugin-bundle-obfuscator": "catalog:"
 	},
 	"peerDependencies": {

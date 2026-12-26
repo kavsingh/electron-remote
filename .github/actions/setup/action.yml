@@ -31,8 +31,7 @@ runs:
         {
           echo "## Setup"
           echo '```'
-          mise ls --current
-          node --version
-          pnpm --version
+          echo "node: $(node --version)"
+          echo "pnpm: $(pnpm --version)"
           echo '```'
         } >> "$GITHUB_STEP_SUMMARY"

@@ -21,5 +21,18 @@ runs:
         key: ${{ steps.runner-key.outputs.KEY }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
         restore-keys: ${{ steps.runner-key.outputs.KEY }}-pnpm-
 
-    - run: pnpm install --frozen-lockfile ${{ inputs.install_flags }}
-      shell: bash
+    - shell: bash
+      run: pnpm install --frozen-lockfile ${{ inputs.install_flags }}
+
+    - shell: bash
+      env:
+        PNPM_STORE: ${{ steps.get-pnpm-store.outputs.STORE }}
+      run: |
+        {
+          echo "## Setup"
+          echo '```'
+          mise ls --current
+          node --version
+          pnpm --version
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"

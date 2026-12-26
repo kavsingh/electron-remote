@@ -32,9 +32,9 @@ const preloadConfig = defineConfig(({ mode }) => {
 		resolve: { conditions: ["node", mode], tsconfigPaths: true },
 		build: {
 			outDir,
+			codeSplitting: false,
 			minify: mode === "production" ? "terser" : false,
 			rolldownOptions: {
-				inlineDynamicImports: true,
 				input: path.resolve(
 					import.meta.dirname,
 					"src/preload/preload-renderer.ts",

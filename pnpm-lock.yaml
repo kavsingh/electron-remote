@@ -244,8 +244,8 @@ catalogs:
       specifier: 5.4.4
       version: 5.4.4
     eslint-plugin-jest-dom:
-      specifier: 5.12.4
-      version: 5.12.4
+      specifier: 5.12.5
+      version: 5.12.5
     eslint-plugin-playwright:
       specifier: 2.12.3
       version: 2.12.3
@@ -522,7 +522,7 @@ importers:
         version: 5.4.4
       eslint-plugin-jest-dom:
         specifier: 'catalog:'
-        version: 5.12.4(@testing-library/dom@10.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))
+        version: 5.12.5(@testing-library/dom@10.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))
       eslint-plugin-testing-library:
         specifier: 'catalog:'
         version: 7.16.3(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(supports-color@11.0.0)(typescript@7.1.2)
@@ -2928,8 +2928,8 @@ packages:
     resolution: {integrity: sha512-TtpcNJ3XAzx3Gq8sWRzJaVajRs0uVxA2YAkdb1jm2YkPz4G6egUFAyA3n5vtEIZefPk5Wa4UXbKuS5fKkJWdgA==}
     engines: {node: '>=10'}
 
-  eslint-plugin-jest-dom@5.12.4:
-    resolution: {integrity: sha512-MkCzeD6NlXTW3wQDrSG9/x3g4eKEKIuyc/WK7qVg+DwU6vW9IkWnE34rksdWQHFuA6SUzWF6VhdSIuwPxDVzYA==}
+  eslint-plugin-jest-dom@5.12.5:
+    resolution: {integrity: sha512-h+mZZotpo4YFb/GxjNV+DFOEKoQFPd8E/jbtk3KyFYIYVhKWN0rK63tcQtd5i3kojYc3yn8wPGozq7Bt0dlGCA==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0, npm: '>=6', yarn: '>=1'}
     peerDependencies:
       '@testing-library/dom': ^8.0.0 || ^9.0.0 || ^10.0.0
@@ -6881,7 +6881,7 @@ snapshots:
 
   escape-string-regexp@4.0.0: {}
 
-  eslint-plugin-jest-dom@5.12.4(@testing-library/dom@10.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0)):
+  eslint-plugin-jest-dom@5.12.5(@testing-library/dom@10.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0)):
     dependencies:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@11.0.0)
       requireindex: 1.2.0

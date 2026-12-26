@@ -33,7 +33,7 @@ catalog:
   '@vitest/coverage-v8': 5.1.2
   electron: 45.8.2
   electron-log: 5.4.4
-  eslint-plugin-jest-dom: 5.12.4
+  eslint-plugin-jest-dom: 5.12.5
   eslint-plugin-playwright: 2.12.3
   eslint-plugin-testing-library: 7.16.3
   jsdom: 31.3.0

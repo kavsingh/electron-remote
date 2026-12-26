@@ -9,16 +9,17 @@ inputs:
 runs:
   using: composite
   steps:
-    - id: node-version
-      shell: bash
-      run: node -p '"version=" + require("./package.json").engines.node' >> "$GITHUB_OUTPUT"
+    - uses: jdx/mise-action@v5
 
-    - uses: pnpm/setup@v3
+    - id: get-pnpm-store
+      shell: bash
+      run: echo "STORE=$(pnpm store path --silent)" >> $GITHUB_OUTPUT
+
+    - uses: actions/cache@v4
       with:
-        runtime: "node@${{ steps.node-version.outputs.version }}"
-        require-lockfile: true
-        cache: true
-        install: false
+        path: ${{ steps.get-pnpm-store.outputs.STORE }}
+        key: ${{ steps.runner-key.outputs.KEY }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+        restore-keys: ${{ steps.runner-key.outputs.KEY }}-pnpm-
 
     - run: pnpm install --frozen-lockfile ${{ inputs.install_flags }}
       shell: bash

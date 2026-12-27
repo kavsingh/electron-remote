@@ -15,15 +15,13 @@ runs:
       shell: bash
       run: echo "STORE=$(pnpm store path --silent)" >> $GITHUB_OUTPUT
 
-    - id: cache-prefix
-      shell: bash
-      run: echo "PREFIX=${{ runner.os }}-${{ runner.arch }} >> $GITHUB_OUTPUT
-
     - uses: actions/cache@v6
+      env:
+        BASE: ${{ runner.os }}-${{ runner.arch }}-pnpm
       with:
         path: ${{ steps.get-pnpm-store.outputs.STORE }}
-        key: ${{ steps.cache-prefix.outputs.PREFIX }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
-        restore-keys: ${{ steps.cache-prefix.outputs.PREFIX }}-pnpm-
+        key: ${{ env.BASE }}-${{ hashFiles('**/pnpm-lock.yaml') }}
+        restore-keys: ${{ env.BASE }}-
 
     - shell: bash
       run: pnpm install --frozen-lockfile ${{ inputs.install_flags }}

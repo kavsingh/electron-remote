@@ -1,6 +1,7 @@
 import { typeIpcMain } from "@app/bridge/electron";
 import { BrowserWindow, ipcMain, nativeTheme } from "electron";
 
+import { readThirdPartyLicenses } from "./lib/licenses.ts";
 import { openDialog } from "./services/dialog.ts";
 import { getSystemInfo } from "./services/system.ts";
 
@@ -34,6 +35,7 @@ function registerIpcHandlers(ctx: {
 		setAppContext: (_, input) => {
 			ctx.appStore.update((state) => void (state.appContext = input));
 		},
+		getThirdPartyLicenses: () => readThirdPartyLicenses(),
 	});
 }
 

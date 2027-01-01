@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Page } from "design-system/layouts";
 
+import { Licenses } from "./-settings/licenses";
 import { ThemeSwitch } from "./-settings/theme-switch";
 
 function Settings() {
@@ -8,7 +9,10 @@ function Settings() {
 		<>
 			<Page.Header>Settings</Page.Header>
 			<Page.Content>
-				<ThemeSwitch />
+				<div className="space-y-6">
+					<ThemeSwitch />
+					<Licenses />
+				</div>
 			</Page.Content>
 		</>
 	);

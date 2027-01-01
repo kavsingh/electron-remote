@@ -72,6 +72,14 @@ const ipcApi = createApi({
 				extraOptions: { maxRetries: 0 },
 				invalidatesTags: ["AppContext"],
 			}),
+
+			getThirdPartyLicenses: builder.query<
+				IpcReturn<"getThirdPartyLicenses">,
+				void
+			>({
+				query: () => (api) => ifSupported(api, "getThirdPartyLicenses")(),
+				extraOptions: { maxRetries: 0 },
+			}),
 		};
 	},
 });

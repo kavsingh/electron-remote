@@ -1,5 +1,6 @@
 import type { Invoker } from "./lib.ts";
 import type { AppContext } from "@app/shared/common/app";
+import type { LicenseFile } from "@app/shared/common/licenses";
 import type { SystemInfo, SystemStats } from "@app/shared/common/system";
 import type { ThemeSource } from "@app/shared/common/theme";
 import type { OpenDialogOptions, OpenDialogReturnValue } from "electron";
@@ -31,6 +32,7 @@ const invokeMap = {
 	openDialog: {} as Invoker<OpenDialogReturnValue, OpenDialogOptions>,
 	getAppContext: {} as Invoker<AppContext>,
 	setAppContext: {} as Invoker<undefined, AppContext>,
+	getThirdPartyLicenses: {} as Invoker<LicenseFile>,
 } as const;
 
 const eventMap = {
@@ -61,6 +63,7 @@ export type {
 	AppContext,
 	OpenDialogOptions,
 	OpenDialogReturnValue,
+	LicenseFile,
 	SupportedIpc,
 	AppInfo,
 	StaticApi,

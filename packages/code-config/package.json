@@ -1,8 +1,9 @@
 {
 	"name": "code-config",
 	"version": "0.0.0",
+	"private": true,
 	"description": "shared code configs",
-	"license": "MIT",
+	"license": "UNLICENSED",
 	"type": "module",
 	"exports": {
 		"./*.json": "./*.json",

@@ -77,7 +77,7 @@ export default defineConfig((configEnv) => {
 				{ vite: preloadConfig(configEnv) },
 			]),
 			prepareFrontend(frontendOutDir),
-			prepareLicenseFile(baseOutDir, "LICENSES.third-party", {
+			prepareLicenseFile(baseOutDir, "LICENSES.app", {
 				workspaceMembers: ["app-electron", "app-frontend"],
 				viteLicenseJsonPaths: [
 					path.resolve(electronOutDir, "license.json"),

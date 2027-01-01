@@ -454,10 +454,6 @@ importers:
 
   apps/app-frontend:
     dependencies:
-      markdown-to-jsx:
-        specifier: 9.12.1
-        version: 9.12.1(react@19.3.1)
-    devDependencies:
       '@app/bridge':
         specifier: workspace:*
         version: link:../../packages/app-bridge
@@ -467,6 +463,34 @@ importers:
       '@reduxjs/toolkit':
         specifier: 'catalog:'
         version: 2.17.0(@types/react@19.3.4)(react-redux@9.3.3(@types/react@19.3.4)(react@19.3.1)(redux@5.0.1))(react@19.3.1)
+      design-system:
+        specifier: workspace:*
+        version: link:../../packages/design-system
+      electron-log:
+        specifier: 'catalog:'
+        version: 5.5.0
+      markdown-to-jsx:
+        specifier: 9.12.1
+        version: 9.12.1(react@19.3.1)
+      neverthrow:
+        specifier: 'catalog:'
+        version: 8.2.0
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      react-redux:
+        specifier: 'catalog:'
+        version: 9.3.3(@types/react@19.3.4)(react@19.3.1)(redux@5.0.1)
+      superjson:
+        specifier: 'catalog:'
+        version: 2.2.7
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.5(vite@8.4.6(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4))
@@ -515,12 +539,6 @@ importers:
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.2(vitest@5.1.2)
-      design-system:
-        specifier: workspace:*
-        version: link:../../packages/design-system
-      electron-log:
-        specifier: 'catalog:'
-        version: 5.5.0
       eslint-plugin-jest-dom:
         specifier: 'catalog:'
         version: 5.12.7(@testing-library/dom@10.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))
@@ -530,24 +548,9 @@ importers:
       jsdom:
         specifier: 'catalog:'
         version: 31.3.0(@noble/hashes@1.8.2)
-      neverthrow:
-        specifier: 'catalog:'
-        version: 8.2.0
       oxc-transform-react:
         specifier: 'catalog:'
         version: 0.164.0
-      react:
-        specifier: 'catalog:'
-        version: 19.3.1
-      react-dom:
-        specifier: 'catalog:'
-        version: 19.3.1(react@19.3.1)
-      react-redux:
-        specifier: 'catalog:'
-        version: 9.3.3(@types/react@19.3.4)(react@19.3.1)(redux@5.0.1)
-      superjson:
-        specifier: 'catalog:'
-        version: 2.2.7
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.5
@@ -560,12 +563,12 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@24.19.5)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0(@noble/hashes@1.8.2))(vite@8.4.6(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4))
-      zod:
-        specifier: 'catalog:'
-        version: 4.6.7
 
   packages/app-bridge:
     dependencies:
+      '@app/shared':
+        specifier: workspace:*
+        version: link:../app-shared
       electron:
         specifier: 'catalog:'
         version: 45.8.2(supports-color@11.0.0)
@@ -576,9 +579,6 @@ importers:
         specifier: 'catalog:'
         version: 4.6.7
     devDependencies:
-      '@app/shared':
-        specifier: workspace:*
-        version: link:../app-shared
       tsdown:
         specifier: 'catalog:'
         version: 0.23.13(typescript@7.1.2)
@@ -594,10 +594,6 @@ importers:
       zod:
         specifier: 'catalog:'
         version: 4.6.7
-    devDependencies:
-      tsdown:
-        specifier: 'catalog:'
-        version: 0.23.13(typescript@7.1.2)
 
   packages/code-config:
     dependencies:
@@ -3484,8 +3480,8 @@ packages:
   json-schema-traverse@0.4.1:
     resolution: {integrity: sha512-xbbCH5dCYU5T8LcEhhuh7HJ88HXuW3qsI3Y0zOZFKfZEHcpWiHU/Jxzk629Brsab/mMiHQti9wMP+845RPe3Vg==}
 
-  json-schema-traverse@1.0.0:
-    resolution: {integrity: sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==}
+  json-schema-traverse@1.1.0:
+    resolution: {integrity: sha512-//F+WGC8uFp9ueYWUKQhHohF6O7Gud7No1BI/o8OsZ/i/m3AshiQbfgyz3tsTrdpATdM9o8/ngzoK2OmGRGeWw==}
 
   json-stable-stringify-without-jsonify@1.0.1:
     resolution: {integrity: sha512-Bdboy+l7tA3OGW6FjyFHWkP5LuByj1Tk33Ljyq0axyzdk9//JSi2u3fP1QSmd1KNwq6VOKYGlAu87CisVir6Pw==}
@@ -3767,8 +3763,8 @@ packages:
     resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
     engines: {node: 18 || 20 || >=22}
 
-  minimatch@11.0.30:
-    resolution: {integrity: sha512-7jF/p7FDA/FuNluiP75H1ZBHTpJLQNAVOv4GLorK2Dua+jONERuMawbEJ3Za5UHmK4RxIe4Nth/44zpMQDD+uw==}
+  minimatch@11.0.31:
+    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
     engines: {node: 20 || >=22}
 
   minimatch@11.0.4:
@@ -5201,7 +5197,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3(supports-color@11.0.0)
-      minimatch: 11.0.30
+      minimatch: 11.0.31
     transitivePeerDependencies:
       - supports-color
 
@@ -6259,7 +6255,7 @@ snapshots:
       '@typescript-eslint/types': 8.79.0
       '@typescript-eslint/visitor-keys': 8.79.0
       debug: 4.4.3(supports-color@11.0.0)
-      minimatch: 11.0.30
+      minimatch: 11.0.31
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.1(typescript@7.1.2)
@@ -6454,7 +6450,7 @@ snapshots:
     dependencies:
       fast-deep-equal: 3.1.5
       fast-uri: 3.1.9
-      json-schema-traverse: 1.0.0
+      json-schema-traverse: 1.1.0
       require-from-string: 2.0.2
 
   ansi-regex@5.0.1: {}
@@ -7094,7 +7090,7 @@ snapshots:
       imurmurhash: 0.1.4
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
-      minimatch: 11.0.30
+      minimatch: 11.0.31
       natural-compare: 1.4.0
       optionator: 0.9.4
     optionalDependencies:
@@ -7288,7 +7284,7 @@ snapshots:
 
   glob@15.0.19:
     dependencies:
-      minimatch: 11.0.30
+      minimatch: 11.0.31
       path-scurry: 4.1.8
 
   glob@7.2.3:
@@ -7591,7 +7587,7 @@ snapshots:
 
   json-schema-traverse@0.4.1: {}
 
-  json-schema-traverse@1.0.0: {}
+  json-schema-traverse@1.1.0: {}
 
   json-stable-stringify-without-jsonify@1.0.1: {}
 
@@ -7829,7 +7825,7 @@ snapshots:
     dependencies:
       brace-expansion: 5.1.6
 
-  minimatch@11.0.30:
+  minimatch@11.0.31:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.14
       brace-expansion: 5.1.6

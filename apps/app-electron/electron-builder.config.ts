@@ -7,14 +7,8 @@ const config: Configuration = {
 	directories: { buildResources: "build" },
 	files: ["bundle/**"],
 	extraResources: [
-		{
-			from: "bundle/LICENSES.third-party.md",
-			to: "LICENSES.third-party.md",
-		},
-		{
-			from: "bundle/LICENSES.third-party.json",
-			to: "LICENSES.third-party.json",
-		},
+		{ from: "bundle/LICENSES.app.md", to: "LICENSES.app.md" },
+		{ from: "bundle/LICENSES.app.json", to: "LICENSES.app.json" },
 	],
 	nsis: {
 		artifactName: "${productName} ${version} ${arch} Installer.${ext}",

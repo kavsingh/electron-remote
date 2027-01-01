@@ -9,8 +9,8 @@ export async function readThirdPartyLicenses() {
 		? process.resourcesPath
 		: path.resolve(import.meta.dirname, "..");
 
-	const markdownPath = path.resolve(resourcesPath, "LICENSES.third-party.md");
-	const jsonPath = path.resolve(resourcesPath, "LICENSES.third-party.json");
+	const markdownPath = path.resolve(resourcesPath, "LICENSES.app.md");
+	const jsonPath = path.resolve(resourcesPath, "LICENSES.app.json");
 
 	const json: unknown = JSON.parse(
 		await fs.readFile(jsonPath, { encoding: "utf8" }),

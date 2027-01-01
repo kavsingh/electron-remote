@@ -4,7 +4,8 @@
 	"description": "bridge between electron and browser",
 	"license": "MIT",
 	"files": [
-		"dist/**"
+		"dist/**",
+		"LICENSE"
 	],
 	"type": "module",
 	"exports": {
@@ -25,8 +26,10 @@
 		"lint": "oxlint && oxfmt --check",
 		"build": "tsdown"
 	},
+	"dependencies": {
+		"@app/shared": "workspace:*"
+	},
 	"devDependencies": {
-		"@app/shared": "workspace:*",
 		"tsdown": "catalog:"
 	},
 	"peerDependencies": {

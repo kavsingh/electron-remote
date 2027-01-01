@@ -20,12 +20,20 @@
 		"test:ci": "echo 'soon'"
 	},
 	"dependencies": {
-		"markdown-to-jsx": "9.12.1"
-	},
-	"devDependencies": {
 		"@app/bridge": "workspace:*",
 		"@app/shared": "workspace:*",
 		"@reduxjs/toolkit": "catalog:",
+		"design-system": "workspace:*",
+		"electron-log": "catalog:",
+		"markdown-to-jsx": "9.12.1",
+		"neverthrow": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"react-redux": "catalog:",
+		"superjson": "catalog:",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
 		"@tailwindcss/vite": "catalog:",
 		"@tanstack/devtools-vite": "catalog:",
 		"@tanstack/eslint-plugin-router": "catalog:",
@@ -42,21 +50,13 @@
 		"@types/react-dom": "catalog:",
 		"@vitejs/plugin-react": "catalog:",
 		"@vitest/coverage-v8": "catalog:",
-		"design-system": "workspace:*",
-		"electron-log": "catalog:",
 		"eslint-plugin-jest-dom": "catalog:",
 		"eslint-plugin-testing-library": "catalog:",
 		"jsdom": "catalog:",
-		"neverthrow": "catalog:",
 		"oxc-transform-react": "catalog:",
-		"react": "catalog:",
-		"react-dom": "catalog:",
-		"react-redux": "catalog:",
-		"superjson": "catalog:",
 		"tailwindcss": "catalog:",
 		"vite": "catalog:",
 		"vite-plugin-checker": "catalog:",
-		"vitest": "catalog:",
-		"zod": "catalog:"
+		"vitest": "catalog:"
 	}
 }

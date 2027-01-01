@@ -1,24 +1,15 @@
 {
 	"name": "@app/shared",
 	"version": "1.0.0-dev.0",
+	"private": true,
 	"description": "shared js",
-	"license": "MIT",
-	"files": [
-		"dist/**"
-	],
+	"license": "UNLICENSED",
 	"type": "module",
 	"exports": {
-		"./common/*": {
-			"import": "./dist/common/*.js",
-			"types": "./dist/common/*.d.ts"
-		}
+		"./common/*": "./common/*.ts"
 	},
 	"scripts": {
-		"lint": "oxlint && oxfmt --check",
-		"build": "tsdown"
-	},
-	"devDependencies": {
-		"tsdown": "catalog:"
+		"lint": "oxlint && oxfmt --check"
 	},
 	"peerDependencies": {
 		"electron": "catalog:",

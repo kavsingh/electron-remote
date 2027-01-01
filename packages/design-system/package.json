@@ -1,8 +1,9 @@
 {
 	"name": "design-system",
 	"version": "1.0.0-dev.0",
+	"private": true,
 	"description": "shared js",
-	"license": "MIT",
+	"license": "UNLICENSED",
 	"files": [
 		"css/**/*",
 		"hooks/**/*",

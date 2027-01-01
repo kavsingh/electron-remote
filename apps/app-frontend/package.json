@@ -52,6 +52,7 @@
 		"superjson": "catalog:",
 		"tailwindcss": "catalog:",
 		"vite": "catalog:",
+		"vite-plugin-checker": "catalog:",
 		"vitest": "catalog:",
 		"zod": "catalog:"
 	}

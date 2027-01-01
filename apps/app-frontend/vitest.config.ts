@@ -22,8 +22,7 @@ export default defineConfig((configEnv) => {
 			},
 			projects: [
 				mergeConfig(
-					// oxlint-disable-next-line typescript/no-unsafe-type-assertion
-					baseConfig as Record<string, unknown>,
+					baseConfig,
 					defineProject({
 						resolve: { conditions: ["development", "browser"] },
 						test: {

@@ -1,5 +1,7 @@
 import { defineConfig } from "oxfmt";
 
+import type { OxfmtConfig } from "oxfmt";
+
 export default defineConfig({
 	ignorePatterns: [
 		"**/.turbo/**",
@@ -32,4 +34,4 @@ export default defineConfig({
 		{ files: ["*.{json,jsonc}"], options: { trailingComma: "none" } },
 		{ files: ["./pnpm-workspace.yaml"], options: { singleQuote: true } },
 	],
-});
+} satisfies OxfmtConfig);

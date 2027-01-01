@@ -1,0 +1,11 @@
+{
+	"$schema": "../../node_modules/turbo/schema.json",
+	"extends": ["//"],
+	"tasks": {
+		"lint": { "dependsOn": ["gen:routes"] },
+		"gen:routes": {
+			"inputs": ["src/routes/**", "tsr.config.json"],
+			"outputs": ["src/route-tree.gen.ts"]
+		}
+	}
+}

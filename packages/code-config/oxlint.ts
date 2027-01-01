@@ -1,9 +1,20 @@
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { defineConfig } from "oxlint";
 import { tailwindcss } from "oxlint-tailwindcss/config";
 
-import type { OxlintConfig } from "oxlint";
+import type { ExternalPluginEntry, OxlintConfig } from "oxlint";
+
+function resolvePath(specifier: string): string {
+	return fileURLToPath(import.meta.resolve(specifier));
+}
+
+function resolvePlugin(plugin: ExternalPluginEntry): ExternalPluginEntry {
+	return typeof plugin === "string"
+		? resolvePath(plugin)
+		: { ...plugin, specifier: resolvePath(plugin.specifier) };
+}
 
 const baseConfig: OxlintConfig = defineConfig({
 	options: {
@@ -14,7 +25,9 @@ const baseConfig: OxlintConfig = defineConfig({
 	},
 	categories: { correctness: "error", suspicious: "error", perf: "error" },
 	plugins: ["oxc", "eslint", "typescript", "import", "promise", "unicorn"],
-	jsPlugins: [{ name: "eslint-js", specifier: "oxlint-plugin-eslint" }],
+	jsPlugins: [
+		resolvePlugin({ name: "eslint-js", specifier: "oxlint-plugin-eslint" }),
+	],
 	rules: {
 		"eslint/curly": ["error", "multi-line", "consistent"],
 		"eslint/eqeqeq": "error",
@@ -136,7 +149,7 @@ const baseConfig: OxlintConfig = defineConfig({
 			rules: { "import/no-default-export": "off" },
 		},
 	],
-});
+} satisfies OxlintConfig);
 
 function reactConfig({ files }: { files: string[] }): OxlintConfig {
 	return defineConfig({
@@ -150,7 +163,7 @@ function reactConfig({ files }: { files: string[] }): OxlintConfig {
 				},
 			},
 		],
-	});
+	} satisfies OxlintConfig);
 }
 
 const tailwindRecommended = tailwindcss({ recommended: true });
@@ -169,7 +182,7 @@ function tailwindcssConfig({
 		overrides: [
 			{
 				files,
-				jsPlugins: [...tailwindRecommended.jsPlugins],
+				jsPlugins: tailwindRecommended.jsPlugins.map(resolvePlugin),
 				rules: {
 					...tailwindRecommended.rules,
 					"tailwindcss/enforce-logical": "error",
@@ -178,7 +191,7 @@ function tailwindcssConfig({
 				},
 			},
 		],
-	});
+	} satisfies OxlintConfig);
 }
 
 export { baseConfig, reactConfig, tailwindcssConfig };

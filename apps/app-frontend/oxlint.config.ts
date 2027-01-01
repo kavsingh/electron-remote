@@ -74,6 +74,6 @@ const config: OxlintConfig = defineConfig({
 			},
 		},
 	],
-});
+} satisfies OxlintConfig);
 
 export default config;

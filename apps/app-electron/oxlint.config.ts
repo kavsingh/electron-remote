@@ -3,7 +3,7 @@ import { defineConfig } from "oxlint";
 
 import type { OxlintConfig } from "oxlint";
 
-const config: OxlintConfig = defineConfig({
+export default defineConfig({
 	extends: [baseConfig],
 	env: { node: true, browser: false },
 	ignorePatterns: [
@@ -74,6 +74,4 @@ const config: OxlintConfig = defineConfig({
 			},
 		},
 	],
-});
-
-export default config;
+} satisfies OxlintConfig);

@@ -12,8 +12,8 @@
 		"lint": "oxlint && oxfmt --check"
 	},
 	"dependencies": {
-		"oxlint-plugin-eslint": "1.99.0",
-		"vite-plugin-bundle-obfuscator": "catalog:"
+		"oxlint-plugin-eslint": "1.100.0",
+		"vite-plugin-bundle-obfuscator": "1.14.0"
 	},
 	"peerDependencies": {
 		"oxlint": "catalog:",
@@ -21,6 +21,9 @@
 		"vite": "catalog:"
 	},
 	"peerDependenciesMeta": {
+		"oxlint-tailwindcss": {
+			"optional": true
+		},
 		"vite": {
 			"optional": true
 		}

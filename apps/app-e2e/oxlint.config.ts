@@ -2,6 +2,8 @@ import { baseConfig } from "code-config/oxlint";
 import playwright from "eslint-plugin-playwright";
 import { defineConfig } from "oxlint";
 
+import type { OxlintConfig } from "oxlint";
+
 export default defineConfig({
 	extends: [baseConfig],
 	ignorePatterns: [
@@ -21,4 +23,4 @@ export default defineConfig({
 			},
 		},
 	],
-});
+} satisfies OxlintConfig);

@@ -16,12 +16,12 @@ catalog:
   '@reduxjs/toolkit': 2.17.0
   '@tailwindcss/vite': 4.3.5
   '@tanstack/devtools-vite': 0.8.8
-  '@tanstack/eslint-plugin-router': 1.163.0
+  '@tanstack/eslint-plugin-router': 1.163.1
   '@tanstack/react-devtools': 0.10.17
-  '@tanstack/react-router': 1.171.0
-  '@tanstack/react-router-devtools': 1.167.5
-  '@tanstack/router-cli': 1.168.2
-  '@tanstack/router-plugin': 1.170.1
+  '@tanstack/react-router': 1.172.1
+  '@tanstack/react-router-devtools': 1.167.7
+  '@tanstack/router-cli': 1.168.4
+  '@tanstack/router-plugin': 1.170.3
   '@testing-library/dom': 10.4.2
   '@testing-library/jest-dom': 8.0.0
   '@testing-library/react': 16.3.3
@@ -32,55 +32,55 @@ catalog:
   '@vitejs/plugin-react': 6.4.0
   '@vitest/coverage-v8': 5.1.2
   electron: 45.8.2
-  electron-log: 5.4.4
-  eslint-plugin-jest-dom: 5.12.5
+  electron-log: 5.5.0
+  eslint-plugin-jest-dom: 5.12.7
   eslint-plugin-playwright: 2.12.3
   eslint-plugin-testing-library: 7.16.3
   jsdom: 31.3.0
   memfs: 4.80.1
-  mutative: 2.0.2
+  mutative: 2.1.0
   neverthrow: 8.2.0
   oxc-transform-react: 0.164.0
-  oxfmt: 0.84.0
-  oxlint: 1.99.0
-  oxlint-tailwindcss: 1.17.4
+  oxfmt: 0.85.0
+  oxlint: 1.100.0
+  oxlint-tailwindcss: 1.18.0
   oxlint-tsgolint: 7.1.2000
   react: 19.3.1
   react-dom: 19.3.1
-  react-redux: 9.3.2
+  react-redux: 9.3.3
   superjson: 2.2.7
-  tailwind-variants: 4.1.0
+  tailwind-variants: 4.2.2
   tailwindcss: 4.3.5
   terser: 5.51.4
-  tsdown: 0.23.11
-  vite: 8.4.5
-  vite-plugin-bundle-obfuscator: 1.14.0
+  tsdown: 0.23.13
+  vite: 8.4.6
   vitest: 5.1.2
   wait-on: 9.5.1
   zod: 4.6.7
 
 permissions:
-  '@reduxjs/toolkit':
-    skills:
-      [
-        adopt-rtk-query,
-        build-slices-and-selectors,
-        debug-redux-toolkit-apps,
-        design-state-ownership,
-        handle-side-effects,
-        migrate-to-modern-redux,
-        modern-redux,
-        redux-dataflow,
-      ]
-  '@tanstack/devtools-vite':
-    skills: true
-  '@tanstack/react-router':
-    skills: true
-  '@tanstack/router-plugin':
-    skills: true
-  electron-winstaller:
-    build: true
-  lefthook:
-    build: true
-  tsdown:
-    skills: true
+  unused: prune
+  rules:
+    '@reduxjs/toolkit':
+      skills:
+        [
+          adopt-rtk-query,
+          build-slices-and-selectors,
+          debug-redux-toolkit-apps,
+          design-state-ownership,
+          handle-side-effects,
+          modern-redux,
+          redux-dataflow,
+        ]
+    '@tanstack/devtools-vite':
+      skills: true
+    '@tanstack/react-router':
+      skills: [react-router, router-query]
+    '@tanstack/router-plugin':
+      skills: true
+    electron-winstaller:
+      build: true
+    lefthook:
+      build: true
+    tsdown:
+      skills: true

@@ -1,6 +1,8 @@
 import { baseConfig } from "code-config/oxlint";
 import { defineConfig } from "oxlint";
 
+import type { OxlintConfig } from "oxlint";
+
 export default defineConfig({
 	extends: [baseConfig],
 	env: { node: true, browser: false },
@@ -32,4 +34,4 @@ export default defineConfig({
 			env: { node: false, browser: true },
 		},
 	],
-});
+} satisfies OxlintConfig);

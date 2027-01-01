@@ -1,6 +1,8 @@
 import { baseConfig } from "code-config/oxlint";
 import { defineConfig } from "oxlint";
 
+import type { OxlintConfig } from "oxlint";
+
 export default defineConfig({
 	ignorePatterns: [
 		".turbo/*",
@@ -12,4 +14,4 @@ export default defineConfig({
 		"pnpm-*.yaml",
 	],
 	extends: [baseConfig],
-});
+} satisfies OxlintConfig);

@@ -393,9 +393,6 @@ importers:
 
   apps/app-electron:
     dependencies:
-      electron-log:
-        specifier: 'catalog:'
-        version: 5.5.0
       superjson:
         specifier: 'catalog:'
         version: 2.2.7
@@ -427,6 +424,9 @@ importers:
       electron-builder:
         specifier: 26.18.0
         version: 26.18.0(electron-builder-squirrel-windows@26.18.0)(supports-color@11.0.0)
+      electron-log:
+        specifier: 'catalog:'
+        version: 5.5.0
       memfs:
         specifier: 'catalog:'
         version: 4.80.1

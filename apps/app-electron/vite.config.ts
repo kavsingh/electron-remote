@@ -78,17 +78,10 @@ export default defineConfig((configEnv) => {
 			]),
 			prepareFrontend(frontendOutDir),
 			prepareLicenseFile(baseOutDir, "LICENSES.third-party", {
-				sources: [
-					{
-						title: "App Electron",
-						workspaceMember: "app-electron",
-						viteLicenseJsonPath: path.resolve(electronOutDir, "license.json"),
-					},
-					{
-						title: "App Frontend",
-						workspaceMember: "app-frontend",
-						viteLicenseJsonPath: path.resolve(frontendOutDir, "license.json"),
-					},
+				workspaceMembers: ["app-electron", "app-frontend"],
+				viteLicenseJsonPaths: [
+					path.resolve(electronOutDir, "license.json"),
+					path.resolve(frontendOutDir, "license.json"),
 				],
 			}),
 		],

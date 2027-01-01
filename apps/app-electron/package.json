@@ -22,7 +22,6 @@
 		"build:win:arm64": "pnpm run build && electron-builder --win --arm64 --config electron-builder.config.ts"
 	},
 	"dependencies": {
-		"electron-log": "catalog:",
 		"superjson": "catalog:",
 		"systeminformation": "6.6.2",
 		"zod": "catalog:"
@@ -35,6 +34,7 @@
 		"@vitest/coverage-v8": "catalog:",
 		"electron": "catalog:",
 		"electron-builder": "26.18.0",
+		"electron-log": "catalog:",
 		"memfs": "catalog:",
 		"mutative": "catalog:",
 		"neverthrow": "catalog:",

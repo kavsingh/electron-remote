@@ -32,8 +32,6 @@ const viteLicenseSchema = z.object({
 
 const viteLicensesOutputSchema = z.array(viteLicenseSchema);
 
-type PnpmLicense = z.infer<typeof pnpmLicenseSchema>;
-
 type QuantcoLicenseResolverInput = Parameters<
 	typeof resolveLicensesBestEffort
 >[0][number];
@@ -53,24 +51,44 @@ interface NormalizedLicense {
 	licenseText: string;
 }
 
-interface GetLicensesSources {
-	title: string;
-	workspaceMember?: string | undefined;
-	viteLicenseJsonPath?: string | undefined;
+interface AggregatedLicense {
+	name: string;
+	version: string;
+	licenses: Array<{ license: string; text: string }>;
 }
 
 interface GetLicensesConfig {
-	sources: GetLicensesSources[];
+	workspaceMembers: string[];
+	viteLicenseJsonPaths: string[];
 	onFailedPnpmLicenses?: OnFailedPnpmLicenses | undefined;
 }
 
-function pnpmLicenseCompat(input: PnpmLicense): QuantcoLicenseResolverInput {
-	return {
-		...input,
-		version: input.versions[0] ?? "<unknown>",
-		path: input.paths[0] ?? "<unknown>",
-		license: input.license ?? "<unknown>",
-	};
+function aggregate(licenses: NormalizedLicense[]): AggregatedLicense[] {
+	const seen = new Map<string, AggregatedLicense>();
+
+	for (const license of licenses) {
+		const key = `${license.name}@${license.version}`;
+		const existing = seen.get(key);
+
+		if (!existing) {
+			seen.set(key, {
+				name: license.name,
+				version: license.version,
+				licenses: [{ license: license.license, text: license.licenseText }],
+			});
+
+			continue;
+		}
+
+		if (!existing.licenses.some((l) => l.text === license.licenseText)) {
+			existing.licenses.push({
+				license: license.license,
+				text: license.licenseText,
+			});
+		}
+	}
+
+	return Array.from(seen.values());
 }
 
 async function getPnpmLicensesForWorkspaceMember(
@@ -83,16 +101,24 @@ async function getPnpmLicensesForWorkspaceMember(
 	);
 
 	const pnpmLicenses = pnpmLicensesOutputSchema.parse(JSON.parse(pnpmResult));
-	const compat = Object.values(pnpmLicenses).flat().map(pnpmLicenseCompat);
+	const compat = Object.values(pnpmLicenses)
+		.flat()
+		.map((pkg): QuantcoLicenseResolverInput => {
+			return Object.assign(pkg, {
+				version: pkg.versions[0] ?? "<unknown>",
+				path: pkg.paths[0] ?? "<unknown>",
+				license: pkg.license ?? "<unknown>",
+			});
+		});
 	const resolved = await resolveLicensesBestEffort(compat);
 
 	onFailedLicenses?.(resolved.failed);
 
 	return resolved.successful.map((pkg) => ({
-		name: pkg.name,
-		version: pkg.version,
-		license: pkg.license,
-		licenseText: pkg.licenseText,
+		name: pkg.name.trim(),
+		version: pkg.version.trim(),
+		license: pkg.license.trim(),
+		licenseText: pkg.licenseText.trim(),
 	}));
 }
 
@@ -102,99 +128,50 @@ async function getViteLicenses(
 	const content = await fs.readFile(jsonFilepath, { encoding: "utf8" });
 
 	return viteLicensesOutputSchema.parse(JSON.parse(content)).map((pkg) => ({
-		name: pkg.name,
-		version: pkg.version,
-		license: pkg.identifier,
-		licenseText: pkg.text,
+		name: pkg.name.trim(),
+		version: pkg.version.trim(),
+		license: pkg.identifier.trim(),
+		licenseText: pkg.text.trim(),
 	}));
-}
-
-function dedupe(licenses: NormalizedLicense[]): NormalizedLicense[] {
-	const seen = new Map<string, NormalizedLicense>();
-
-	for (const license of licenses) {
-		const key = `${license.name}@${license.version}`;
-		const existing = seen.get(key);
-
-		if (!existing?.licenseText) seen.set(key, license);
-	}
-
-	return Array.from(seen.values());
-}
-
-interface SourcedLicenses {
-	title: string;
-	licenses: NormalizedLicense[];
-}
-
-async function getLicensesForSources(
-	sources: GetLicensesSources,
-	onFailedPnpmLicenses?: OnFailedPnpmLicenses,
-): Promise<SourcedLicenses[]> {
-	if (!sources.viteLicenseJsonPath && !sources.workspaceMember) {
-		console.warn(
-			styleText(
-				"yellow",
-				`neither viteLicenseJsonPath nor workspaceMember is specified for ${sources.title}.`,
-			),
-		);
-
-		return [];
-	}
-
-	const viteLicenses = sources.viteLicenseJsonPath
-		? await getViteLicenses(sources.viteLicenseJsonPath)
-		: [];
-	const pnpmLicenses = sources.workspaceMember
-		? await getPnpmLicensesForWorkspaceMember(
-				sources.workspaceMember,
-				onFailedPnpmLicenses,
-			)
-		: [];
-
-	return [
-		{
-			title: sources.title,
-			licenses: dedupe([...pnpmLicenses, ...viteLicenses]),
-		},
-	];
 }
 
 async function getLicenses(
 	config: GetLicensesConfig,
 	onFailedPnpmLicenses?: OnFailedPnpmLicenses,
-): Promise<SourcedLicenses[]> {
-	const sourcedLicenses = await Promise.all(
-		config.sources.map((source) =>
-			getLicensesForSources(source, onFailedPnpmLicenses),
-		),
-	);
+): Promise<AggregatedLicense[]> {
+	if (!config.viteLicenseJsonPaths.length && !config.workspaceMembers.length) {
+		console.warn(styleText("yellow", "no licenses sources specified"));
 
-	return sourcedLicenses.flat();
+		return [];
+	}
+
+	const results = await Promise.all([
+		...config.viteLicenseJsonPaths.map(getViteLicenses),
+		...config.workspaceMembers.map((workspaceMember) => {
+			return getPnpmLicensesForWorkspaceMember(
+				workspaceMember,
+				onFailedPnpmLicenses,
+			);
+		}),
+	]);
+
+	return aggregate(results.flat());
 }
 
-function createLicenseSourceText(input: SourcedLicenses) {
-	const entries = input.licenses.map((pkg) => {
-		return [
-			`### ${pkg.name} - ${pkg.version}${pkg.license ? ` (${pkg.license})` : ""}`,
-			pkg.licenseText.trim(),
-		];
+function createLicenseText(input: AggregatedLicense[]): string {
+	const entries = input.flatMap((pkg) => {
+		return pkg.licenses.flatMap((license) => [
+			`### ${pkg.name} - ${pkg.version}${license.license ? ` (${license.license})` : ""}`,
+			license.text,
+		]);
 	});
-
-	return [`## ${input.title}`, ...entries.flat()];
-}
-
-function createLicenseText(input: SourcedLicenses[]): string {
-	const entries = input
-		.flatMap((sourced) => createLicenseSourceText(sourced))
-		.filter(Boolean);
 
 	return [
 		"# Licenses",
-		"The listed software includes dependencies that contain the following licenses:",
+		"This software includes dependencies that contain the following licenses:",
 		...entries,
 	].join("\n\n");
 }
 
 export { getLicenses, createLicenseText };
-export type { GetLicensesConfig, GetLicensesSources, OnFailedPnpmLicenses };
+export type { GetLicensesConfig, OnFailedPnpmLicenses, AggregatedLicense };

@@ -5,6 +5,7 @@ import { scope } from "electron-log";
 import { ResultAsync } from "neverthrow";
 
 import { APP_RENDERER_URL as FALLBACK_URL } from "~/lib/app-protocol.ts";
+import { getArchitectureInfo } from "~/services/system.ts";
 
 import type { SupportedIpc } from "@app/bridge/electron";
 import type { LoadURLOptions } from "electron";
@@ -38,6 +39,7 @@ export function createMainWindow(ctx: {
 	supportedIpc: SupportedIpc;
 }) {
 	const { isE2E } = ctx;
+	const archInfo = getArchitectureInfo();
 	const mainWindow = new BrowserWindow({
 		titleBarStyle: "hiddenInset",
 		width: 800,
@@ -46,7 +48,10 @@ export function createMainWindow(ctx: {
 		webPreferences: {
 			preload: path.resolve(import.meta.dirname, "preload-renderer.cjs"),
 			additionalArguments: [
+				`--is-packaged=${app.isPackaged}`,
 				`--app-version=${app.getVersion()}`,
+				`--app-arch=${archInfo.appArch}`,
+				`--os-arch=${archInfo.osArch}`,
 				`--supported-ipc-invoke=${ctx.supportedIpc.invoke.join(",")}`,
 				`--supported-ipc-events=${ctx.supportedIpc.events.join(",")}`,
 			],

@@ -453,6 +453,10 @@ importers:
         version: 5.1.2(@types/node@24.19.5)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0(@noble/hashes@1.8.2))(vite@8.4.6(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4))
 
   apps/app-frontend:
+    dependencies:
+      markdown-to-jsx:
+        specifier: 9.12.1
+        version: 9.12.1(react@19.3.1)
     devDependencies:
       '@app/bridge':
         specifier: workspace:*
@@ -3694,6 +3698,24 @@ packages:
 
   magicast@0.5.5:
     resolution: {integrity: sha512-UicdXN8zQ3JHlxVq+28afMXPr1z7WNY6+7EJnzTdQWkTAlMLF5fNCCKxJHBQwGaNGR11581EiQmQzx73+MvszA==}
+
+  markdown-to-jsx@9.12.1:
+    resolution: {integrity: sha512-2fF55Cu3xemr7AwBWl8Lk47nk44OMe+1ZOm2Jw2MBgQ+AnaKCgFJLedTAk5pU59pyDo5HY3AdFbm7cHWYEXatQ==}
+    engines: {node: '>= 18'}
+    peerDependencies:
+      react: '>= 16.0.0'
+      react-native: '*'
+      solid-js: '>=1.0.0'
+      vue: '>=3.0.0'
+    peerDependenciesMeta:
+      react:
+        optional: true
+      react-native:
+        optional: true
+      solid-js:
+        optional: true
+      vue:
+        optional: true
 
   matcher@3.0.0:
     resolution: {integrity: sha512-OkeDaAZ/bQCxeFAozM55PKcKU0yJMPGifLwV4Qgjitu+5MoAfSQN4lsLJeXZ1b8w0x+/Emda6MZgXS1jvsapng==}
@@ -7750,6 +7772,10 @@ snapshots:
       '@babel/parser': 7.29.21
       '@babel/types': 7.29.20
       source-map-js: 1.3.0
+
+  markdown-to-jsx@9.12.1(react@19.3.1):
+    optionalDependencies:
+      react: 19.3.1
 
   matcher@3.0.0:
     dependencies:

@@ -6,10 +6,26 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@layer base {
+	*,
+	*::before,
+	*::after {
+		user-select: inherit;
+	}
+
+	input,
+	textarea,
+	[contenteditable="true"] {
+		user-select: text;
+	}
+}
+
 body {
-	@apply bg-background;
+	background-color: var(--color-background);
+	user-select: none;
 }
 
 #app-root {
-	@apply h-screen w-screen;
+	inline-size: 100vi;
+	block-size: 100vb;
 }

@@ -1,17 +1,29 @@
+import os from "node:os";
+
+import { app } from "electron";
 import { ResultAsync } from "neverthrow";
-import { mem, osInfo } from "systeminformation";
+import { mem } from "systeminformation";
 
-import type { SystemInfo, SystemStats } from "@app/shared/common/system";
+import type { AppInfo } from "@app/bridge/electron";
+import type { SystemStats } from "@app/shared/common/system";
 
-function getSystemInfo(): ResultAsync<SystemInfo, Error> {
-	return ResultAsync.fromPromise(
-		osInfo(),
-		(cause) => new Error("Failed to get system info", { cause }),
-	).map((sysOsInfo) => ({
-		osName: sysOsInfo.codename,
-		osVersion: sysOsInfo.release,
-		osArch: sysOsInfo.arch,
-	}));
+type ArchitectureInfo = Pick<AppInfo, "appArch" | "osArch">;
+
+function getArchitectureInfo(): ArchitectureInfo {
+	const appArch = process.arch;
+	let osArch: NodeJS.Architecture = appArch;
+
+	if (app.runningUnderARM64Translation) {
+		osArch = "arm64";
+	} else if (process.platform === "linux" && appArch === "x64") {
+		const cpuModel = os.cpus()[0]?.model.toLowerCase() ?? "";
+
+		if (/arm|aarch64|cortex|apple|neoverse|snapdragon/.test(cpuModel)) {
+			osArch = "arm64";
+		}
+	}
+
+	return { appArch, osArch };
 }
 
 function getSystemStats(): ResultAsync<SystemStats, Error> {
@@ -26,4 +38,4 @@ function getSystemStats(): ResultAsync<SystemStats, Error> {
 	}));
 }
 
-export { getSystemInfo, getSystemStats };
+export { getArchitectureInfo, getSystemStats };

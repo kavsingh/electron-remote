@@ -22,7 +22,7 @@ function ifSupported<TChannel extends keyof Invoke>(
 const ipcApi = createApi({
 	baseQuery,
 	reducerPath: "ipcApi",
-	tagTypes: ["SystemInfo", "SystemStats", "ThemeSource", "AppContext"],
+	tagTypes: ["SystemStats", "ThemeSource", "AppContext"],
 	endpoints(builder) {
 		return {
 			themeSource: builder.query<IpcReturn<"getThemeSource">, void>({
@@ -39,11 +39,6 @@ const ipcApi = createApi({
 				},
 				invalidatesTags: ["ThemeSource"],
 				extraOptions: { maxRetries: 0 },
-			}),
-
-			systemInfo: builder.query<IpcReturn<"getSystemInfo">, void>({
-				query: () => (api) => ifSupported(api, "getSystemInfo")(),
-				providesTags: ["SystemInfo"],
 			}),
 
 			systemStats: builder.query<IpcReturn<"getSystemStats">, void>({

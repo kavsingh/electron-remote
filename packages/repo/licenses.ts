@@ -161,7 +161,7 @@ async function getLicenses(
 function createLicenseText(input: AggregatedLicense[]): string {
 	const entries = input.flatMap((pkg) => {
 		return pkg.licenses.flatMap((license) => [
-			`### ${pkg.name} - ${pkg.version}${license.license ? ` (${license.license})` : ""}`,
+			`## ${pkg.name} - ${pkg.version}${license.license ? ` (${license.license})` : ""}`,
 			license.text,
 		]);
 	});

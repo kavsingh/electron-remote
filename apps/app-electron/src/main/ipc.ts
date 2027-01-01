@@ -3,7 +3,6 @@ import { BrowserWindow, ipcMain, nativeTheme } from "electron";
 
 import { readThirdPartyLicenses } from "./lib/licenses.ts";
 import { openDialog } from "./services/dialog.ts";
-import { getSystemInfo } from "./services/system.ts";
 
 import type { AppStore } from "./stores/app.ts";
 import type { SystemStatsStore } from "./stores/system-stats.ts";
@@ -26,7 +25,6 @@ function registerIpcHandlers(ctx: {
 	systemStatsStore: SystemStatsStore;
 }) {
 	return registerHandlers({
-		getSystemInfo: () => fromResultAsync(getSystemInfo()),
 		getSystemStats: () => ctx.systemStatsStore.getState(),
 		getThemeSource: () => nativeTheme.themeSource,
 		setThemeSource: (_, input) => void (nativeTheme.themeSource = input),

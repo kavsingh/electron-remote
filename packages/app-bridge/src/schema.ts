@@ -1,7 +1,7 @@
 import type { Invoker } from "./lib.ts";
 import type { AppContext } from "@app/shared/common/app";
 import type { LicenseFile } from "@app/shared/common/licenses";
-import type { SystemInfo, SystemStats } from "@app/shared/common/system";
+import type { SystemStats } from "@app/shared/common/system";
 import type { ThemeSource } from "@app/shared/common/theme";
 import type { OpenDialogOptions, OpenDialogReturnValue } from "electron";
 
@@ -11,9 +11,11 @@ interface SupportedIpc {
 }
 
 interface AppInfo {
+	isPackaged: boolean;
 	appVersion: string;
 	electronVersion: string;
-	architecture: NodeJS.Architecture;
+	appArch: NodeJS.Architecture;
+	osArch: NodeJS.Architecture;
 	platform: NodeJS.Platform;
 	platformVersion: string;
 	supportedIpc: SupportedIpc;
@@ -27,7 +29,6 @@ interface StaticApi {
 const invokeMap = {
 	getThemeSource: {} as Invoker<ThemeSource>,
 	setThemeSource: {} as Invoker<undefined, ThemeSource>,
-	getSystemInfo: {} as Invoker<SystemInfo>,
 	getSystemStats: {} as Invoker<SystemStats>,
 	openDialog: {} as Invoker<OpenDialogReturnValue, OpenDialogOptions>,
 	getAppContext: {} as Invoker<AppContext>,
@@ -57,7 +58,6 @@ export type {
 	InvokeArgs,
 	EventChannel,
 	EventPayload,
-	SystemInfo,
 	SystemStats,
 	ThemeSource,
 	AppContext,

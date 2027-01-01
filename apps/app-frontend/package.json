@@ -19,6 +19,9 @@
 		"test": "echo 'soon'",
 		"test:ci": "echo 'soon'"
 	},
+	"dependencies": {
+		"markdown-to-jsx": "9.12.1"
+	},
 	"devDependencies": {
 		"@app/bridge": "workspace:*",
 		"@app/shared": "workspace:*",

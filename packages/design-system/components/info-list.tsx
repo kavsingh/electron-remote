@@ -11,7 +11,7 @@ function InfoListEntry({ className, ...props }: ComponentPropsWithRef<"li">) {
 		<li
 			{...props}
 			className={cn(
-				"flex gap-2 border-be border-be-border py-2 last:border-be-0",
+				"flex gap-2 border-be border-be-border py-2 select-text last:border-be-0",
 				className,
 			)}
 		/>

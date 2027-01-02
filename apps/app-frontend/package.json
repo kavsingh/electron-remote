@@ -25,7 +25,7 @@
 		"@reduxjs/toolkit": "catalog:",
 		"design-system": "workspace:*",
 		"electron-log": "catalog:",
-		"markdown-to-jsx": "9.12.1",
+		"markdown-to-jsx": "9.12.2",
 		"neverthrow": "catalog:",
 		"react": "catalog:",
 		"react-dom": "catalog:",

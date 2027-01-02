@@ -30,6 +30,7 @@
 		"@app/shared": "workspace:*"
 	},
 	"devDependencies": {
+		"rolldown-license-plugin": "3.0.15",
 		"tsdown": "catalog:"
 	},
 	"peerDependencies": {

@@ -238,8 +238,8 @@ catalogs:
       specifier: 5.1.2
       version: 5.1.2
     electron:
-      specifier: 45.8.2
-      version: 45.8.2
+      specifier: 45.8.3
+      version: 45.8.3
     electron-log:
       specifier: 5.5.0
       version: 5.5.0
@@ -386,7 +386,7 @@ importers:
     devDependencies:
       electron:
         specifier: 'catalog:'
-        version: 45.8.2(supports-color@11.0.0)
+        version: 45.8.3(supports-color@11.0.0)
       eslint-plugin-playwright:
         specifier: 'catalog:'
         version: 2.12.3(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))
@@ -420,7 +420,7 @@ importers:
         version: 5.1.2(vitest@5.1.2)
       electron:
         specifier: 'catalog:'
-        version: 45.8.2(supports-color@11.0.0)
+        version: 45.8.3(supports-color@11.0.0)
       electron-builder:
         specifier: 26.18.0
         version: 26.18.0(electron-builder-squirrel-windows@26.18.0)(supports-color@11.0.0)
@@ -470,8 +470,8 @@ importers:
         specifier: 'catalog:'
         version: 5.5.0
       markdown-to-jsx:
-        specifier: 9.12.1
-        version: 9.12.1(react@19.3.1)
+        specifier: 9.12.2
+        version: 9.12.2(react@19.3.1)
       neverthrow:
         specifier: 'catalog:'
         version: 8.2.0
@@ -571,7 +571,7 @@ importers:
         version: link:../app-shared
       electron:
         specifier: 'catalog:'
-        version: 45.8.2(supports-color@11.0.0)
+        version: 45.8.3(supports-color@11.0.0)
       neverthrow:
         specifier: 'catalog:'
         version: 8.2.0
@@ -579,6 +579,9 @@ importers:
         specifier: 'catalog:'
         version: 4.6.7
     devDependencies:
+      rolldown-license-plugin:
+        specifier: 3.0.15
+        version: 3.0.15(rolldown@1.6.0)
       tsdown:
         specifier: 'catalog:'
         version: 0.23.13(typescript@7.1.2)
@@ -587,7 +590,7 @@ importers:
     dependencies:
       electron:
         specifier: 'catalog:'
-        version: 45.8.2(supports-color@11.0.0)
+        version: 45.8.3(supports-color@11.0.0)
       neverthrow:
         specifier: 'catalog:'
         version: 8.2.0
@@ -2323,15 +2326,15 @@ packages:
     resolution: {integrity: sha512-UbVK+kefM/ViozGFO1KKEDmICC/6o/LNTYdS+yIbf3sM/S39Z54idEmqt7wgd58qXaIhbABha8T5b0y8hsSjyA==}
     engines: {node: '>=22.0.0'}
 
-  '@vercel/cli-config@0.6.4':
-    resolution: {integrity: sha512-uzzTXQs08K3hrLRXQyk1d2D/5vc8+X4huEpi+p1q4kOka815Cruj2cuaQYeRqTOoxGSU6Vyzl7qTgEWq160g/Q==}
+  '@vercel/cli-config@0.6.5':
+    resolution: {integrity: sha512-GS0Mln18EqcFyjwAJwIG7CE82KdPciv14o8Pp0n0PABBJUEpOrYhA7epVo2i6nIYM5kTnNmxga6gVQgNiXrUGQ==}
 
   '@vercel/cli-exec@2.0.4':
     resolution: {integrity: sha512-Fxduw9HQo3egHqXGwLKhHLFJDFpAyAqaCRVMo8X5iCqgeMvX6YUYVhXz9pelvGlnFi/izO0x8Bh8NyvBt3/qDw==}
     engines: {node: '>= 22'}
 
-  '@vercel/oidc@6.0.8':
-    resolution: {integrity: sha512-bP/o0Uv2viZ8hy9sz+aRDszVC49Jr9Z1gGfpBuRLCJSmXVHuXa2GOE1R+zgHjw9NTEd0KwFm6GPK7KXEdWitCg==}
+  '@vercel/oidc@6.0.9':
+    resolution: {integrity: sha512-WbU6r7cwL5ZV75lRgZnUzNyF3tsFdBdWQ6+Hr/AMwEzElwEurwSJxEGPsxj4ANWsl+Qj8ag2f5Fhs65onN9NVw==}
     engines: {node: '>= 22'}
 
   '@vitejs/plugin-react@6.4.0':
@@ -2896,15 +2899,15 @@ packages:
   electron-publish@26.18.0:
     resolution: {integrity: sha512-MagnqaZSALSWjcdKu5HEVhYUZD/2BDL3q7XzrqWwub6gf/UfD3ItMgmthVDv9w5y9E0gH1C3JWqKaXwf6f4ROg==}
 
-  electron-to-chromium@1.5.515:
-    resolution: {integrity: sha512-WF3ablRiaduQgpJUG2CaaZE/mE9KoJJoe7vbcZ8SgxD1eo3iSEANlgo7UOl34qFxhsFjxq+/9AISR3ySEnrdqw==}
+  electron-to-chromium@1.5.516:
+    resolution: {integrity: sha512-qcVQGedSRCTGwKH73iaJeqt8zolKv69/exvw/V3bQrXvsMdlHtN39bQyXd9VbiqnItnpdrpB4Bod6+YSJHIRXg==}
 
   electron-winstaller@5.4.0:
     resolution: {integrity: sha512-bO3y10YikuUwUuDUQRM4KfwNkKhnpVO7IPdbsrejwN9/AABJzzTQ4GeHwyzNSrVO+tEH3/Np255a3sVZpZDjvg==}
     engines: {node: '>=8.0.0'}
 
-  electron@45.8.2:
-    resolution: {integrity: sha512-m8Nk0X0bvjDBzMiFaOAW55ZuL/Bd8E76RpWfKCLDnQSNck+pVjAVybLfSAd5ju6boPpZsetOKpTs/7/RND9mTQ==}
+  electron@45.8.3:
+    resolution: {integrity: sha512-Vw6IddBVwV6xCBpdLPOl7aPUUhLI7ZWbA7733YU1TXKj16d2tJ+5/6IsRA9K37Y9JtHNDE7NRn6ufcHYH8KrtA==}
     engines: {node: '>= 22.12.0'}
     hasBin: true
 
@@ -3206,8 +3209,8 @@ packages:
     peerDependencies:
       tslib: '2'
 
-  glob@15.0.19:
-    resolution: {integrity: sha512-klfcn3NaIa3/5dgz/1N6tNPZM9MmJEM0i/zTgX1LELogMMDRN8vbWdeuJ8Z6kg2wrQHZ93nTOwvkTqciLPfuPw==}
+  glob@15.0.20:
+    resolution: {integrity: sha512-zbhDoU5polLwHCs+HMtGxj9JmcOtIu/hZu1nJ2l5HPpG/63m5/RN+hxbbrkQ482YYTgcOLiU0XL8tTuHACVrzQ==}
     engines: {node: 20 || >=22}
 
   glob@7.2.3:
@@ -3413,8 +3416,8 @@ packages:
     resolution: {integrity: sha512-gnWD14Jh3FzS3CPhF0AxNOJ8CxqeblPTADzI38r0wt8ZyQl5edpy75myt08EG2oKvpyiqSqsx+Wkz9vtkbTqYQ==}
     engines: {node: '>= 18.0.0'}
 
-  isbot@5.2.10:
-    resolution: {integrity: sha512-G18wm+mqNVou0gJWI3C0pZpQgthPB76+kD/JufOnM6HuZQztf89su8ntHxEFEAaWspw0YEhZy4kdv6VPWgYvnQ==}
+  isbot@5.2.11:
+    resolution: {integrity: sha512-22Lg6uLwfQPNqjulvjskVLChvo+TFSJfLnogwydkWvsZuC+02IPYn35QRWakC5vLe12lssc0Ua3lCtjwzxuN5w==}
     engines: {node: '>=18'}
 
   isexe@2.0.0:
@@ -3695,8 +3698,8 @@ packages:
   magicast@0.5.5:
     resolution: {integrity: sha512-UicdXN8zQ3JHlxVq+28afMXPr1z7WNY6+7EJnzTdQWkTAlMLF5fNCCKxJHBQwGaNGR11581EiQmQzx73+MvszA==}
 
-  markdown-to-jsx@9.12.1:
-    resolution: {integrity: sha512-2fF55Cu3xemr7AwBWl8Lk47nk44OMe+1ZOm2Jw2MBgQ+AnaKCgFJLedTAk5pU59pyDo5HY3AdFbm7cHWYEXatQ==}
+  markdown-to-jsx@9.12.2:
+    resolution: {integrity: sha512-CCkETy1X9EnrqE+3dkvHyHbNZlR+1MeCwRwshgAJL+uU6+kTSgAE1B7xXznLm5pzaD7+BQlNhqukX5uRTBqn/w==}
     engines: {node: '>= 18'}
     peerDependencies:
       react: '>= 16.0.0'
@@ -4198,6 +4201,11 @@ packages:
   roarr@2.15.4:
     resolution: {integrity: sha512-CHhPh+UNHD2GTXNYhPWLnU8ONHdI+5DI+4EYIAOaiD63rHeYlZvyh8P+in5999TTSFgUYuKUAjzRI4mdh/p+2A==}
     engines: {node: '>=8.0'}
+
+  rolldown-license-plugin@3.0.15:
+    resolution: {integrity: sha512-sTBc9dRZfZ/OMXIVTnbRSHnVS4Z4Kbgq+edboAYGN5XuQGHUnDPfRK560tbI6Ekfrw3LPpW6YnIopNDxj+8EHg==}
+    peerDependencies:
+      rolldown: '*'
 
   rolldown-plugin-dts@0.31.3:
     resolution: {integrity: sha512-LpBw1Svo9yx/MTzo5zeFpnmsFCpmMm+3Iq+/lYVoV83XTpEtjElcoSdmcAVuXRYP4UU6MynvISdmPw5Fl6gQSg==}
@@ -6044,7 +6052,7 @@ snapshots:
     dependencies:
       '@tanstack/history': 1.162.6
       cookie-es: 3.1.1
-      isbot: 5.2.10
+      isbot: 5.2.11
       seroval: 1.9.12
       seroval-plugins: 1.9.4(seroval@1.9.12)
 
@@ -6345,9 +6353,9 @@ snapshots:
 
   '@vercel/blob@3.0.1':
     dependencies:
-      '@vercel/oidc': 6.0.8
+      '@vercel/oidc': 6.0.9
 
-  '@vercel/cli-config@0.6.4':
+  '@vercel/cli-config@0.6.5':
     dependencies:
       xdg-app-paths: 5.1.0
       zod: 4.6.7
@@ -6356,9 +6364,9 @@ snapshots:
     dependencies:
       execa: 5.1.1
 
-  '@vercel/oidc@6.0.8':
+  '@vercel/oidc@6.0.9':
     dependencies:
-      '@vercel/cli-config': 0.6.4
+      '@vercel/cli-config': 0.6.5
       '@vercel/cli-exec': 2.0.4
 
   '@vitejs/plugin-react@6.4.0(oxc-transform-react@0.164.0)(vite@8.4.6(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4))':
@@ -6623,7 +6631,7 @@ snapshots:
     dependencies:
       baseline-browser-mapping: 2.11.46
       caniuse-lite: 1.0.30001835
-      electron-to-chromium: 1.5.515
+      electron-to-chromium: 1.5.516
       node-releases: 2.0.71
       update-browserslist-db: 1.4.1(browserslist@4.30.0)
 
@@ -6949,7 +6957,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  electron-to-chromium@1.5.515: {}
+  electron-to-chromium@1.5.516: {}
 
   electron-winstaller@5.4.0(supports-color@11.0.0):
     dependencies:
@@ -6963,7 +6971,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  electron@45.8.2(supports-color@11.0.0):
+  electron@45.8.3(supports-color@11.0.0):
     dependencies:
       '@electron-internal/extract-zip': 1.0.11
       '@electron/get': 5.1.1(supports-color@11.0.0)
@@ -7282,7 +7290,7 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  glob@15.0.19:
+  glob@15.0.20:
     dependencies:
       minimatch: 11.0.31
       path-scurry: 4.1.8
@@ -7495,7 +7503,7 @@ snapshots:
 
   isbinaryfile@5.0.7: {}
 
-  isbot@5.2.10: {}
+  isbot@5.2.11: {}
 
   isexe@2.0.0: {}
 
@@ -7769,7 +7777,7 @@ snapshots:
       '@babel/types': 7.29.20
       source-map-js: 1.3.0
 
-  markdown-to-jsx@9.12.1(react@19.3.1):
+  markdown-to-jsx@9.12.2(react@19.3.1):
     optionalDependencies:
       react: 19.3.1
 
@@ -8294,7 +8302,7 @@ snapshots:
 
   rimraf@6.1.7:
     dependencies:
-      glob: 15.0.19
+      glob: 15.0.20
       package-json-from-dist: 1.0.1
 
   roarr@2.15.4:
@@ -8306,6 +8314,10 @@ snapshots:
       semver-compare: 1.0.0
       sprintf-js: 1.1.3
     optional: true
+
+  rolldown-license-plugin@3.0.15(rolldown@1.6.0):
+    dependencies:
+      rolldown: 1.6.0
 
   rolldown-plugin-dts@0.31.3(rolldown@1.6.0)(typescript@7.1.2):
     dependencies:
